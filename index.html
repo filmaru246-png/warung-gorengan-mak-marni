@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warung Gorengan Mak Marni – Legendaris Sejak 1986</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #FF9800;
+            --secondary: #4CAF50;
+            --accent: #FF5722;
+            --light: #FFF9C4;
+            --dark: #5D4037;
+            --text: #333333;
+        }
+        
+        body {
+            background-color: #FFFDE7;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+        
+        /* Header & Navbar */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo h1 {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            background: linear-gradient(135deg, #FFE082, #FFB74D);
+            padding: 4rem 5% 3rem;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.2'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            animation: fadeInUp 1s ease-out;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            border: 8px solid white;
+        }
+        
+        .hero h2 {
+            color: var(--accent);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        
+        .tagline {
+            font-style: italic;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            border-left: 5px solid var(--accent);
+            background-color: rgba(255, 152, 0, 0.1);
+            border-radius: 10px;
+            text-align: left;
+        }
+        
+        .year-badge {
+            display: inline-block;
+            background: linear-gradient(to right, var(--accent), #E64A19);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(255, 87, 34, 0.3);
+        }
+        
+        /* Marquee Text */
+        .marquee-container {
+            background: linear-gradient(to right, var(--primary), #FFB74D);
+            color: white;
+            padding: 12px 0;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .marquee {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 25s linear infinite;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding-left: 100%;
+        }
+        
+        .marquee i {
+            margin: 0 15px;
+            color: #FFF9C4;
+        }
+        
+        /* Products Section */
+        .products {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            color: var(--dark);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 1.5rem auto 0;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeIn 1s ease-out;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-img {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.08);
+        }
+        
+        .product-content {
+            padding: 2rem;
+        }
+        
+        .product-content h3 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .product-content p {
+            color: var(--text);
+            line-height: 1.6;
+            margin-bottom: 1.8rem;
+            font-size: 1rem;
+        }
+        
+        .order-btn {
+            display: inline-block;
+            background: linear-gradient(to right, var(--secondary), #388E3C);
+            color: white;
+            text-decoration: none;
+            padding: 0.9rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+        
+        .order-btn:hover {
+            background: linear-gradient(to right, #388E3C, #2E7D32);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.4);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 5rem 5%;
+            background-color: var(--light);
+            margin: 2rem 0;
+        }
+        
+        .features-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #f5f5f5;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            background-color: rgba(255, 152, 0, 0.1);
+            border-radius: 50%;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+            align-items: start;
+        }
+        
+        .contact-info {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid #f0f0f0;
+        }
+        
+        .contact-info h3 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 1.8rem;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--light);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.8rem;
+        }
+        
+        .contact-icon {
+            background-color: var(--light);
+            min-width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.2rem;
+            color: var(--primary);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin: 2rem 0;
+        }
+        
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .mobile-menu {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 1.5rem;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                display: flex;
+                transform: translateY(-100%);
+                transition: transform 0.3s;
+                z-index: 999;
+            }
+            
+            .mobile-menu.active {
+                transform: translateY(0);
+            }
+            
+            .mobile-menu a {
+                padding: 0.8rem 0;
+                border-bottom: 1px solid #eee;
+                font-size: 1rem;
+            }
+            
+            .hero-content {
+                padding: 2.5rem;
+            }
+            
+            .hero {
+                padding: 3rem 5% 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                margin-top: 60px;
+                min-height: 80vh;
+                padding: 2rem 5% 2rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .tagline {
+                font-size: 1.1rem;
+                padding: 1.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .marquee {
+                font-size: 1rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 0.8rem 1rem;
+            }
+            
+            .logo h1 {
+                font-size: 1.3rem;
+            }
+            
+            .hero {
+                padding: 1.5rem 1rem;
+                min-height: 75vh;
+            }
+            
+            .hero-content {
+                padding: 2rem 1.5rem;
+                border-width: 5px;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p, .tagline {
+                font-size: 1rem;
+            }
+            
+            .year-badge {
+                font-size: 1rem;
+                padding: 0.6rem 1.5rem;
+            }
+            
+            .products, .features, .contact {
+                padding: 3rem 1rem;
+            }
+            
+            .features-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                padding: 1.8rem;
+            }
+            
+            .product-content, .feature-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navbar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-utensils" style="color: var(--primary); font-size: 1.8rem;"></i>
+                <h1>Warung Gorengan <span>Mak Marni</span></h1>
+            </div>
+            
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#beranda">Beranda</a>
+                <a href="#menu">Menu</a>
+                <a href="#keunggulan">Keunggulan</a>
+                <a href="#kontak">Kontak</a>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="beranda">
+        <div class="hero-content">
+            <h2>Gurihnya Tradisi, Renyahnya Kenangan</h2>
+            <p>Sejak tahun 1986, Mak Marni setia menyajikan gorengan khas rumahan dengan rasa yang tidak pernah berubah. Dari wajan sederhana, lahirlah tempe mendoan, pisang goreng, dan dages yang renyah di luar, lembut di dalam, dan selalu bikin rindu.</p>
+            <div class="tagline">"Lebih dari Sekadar Gorengan - Gorengan Mak Marni adalah rasa rumah, yang menemani pagi, sore, dan kebersamaan selama puluhan tahun."</div>
+            <div class="year-badge">Legendaris Sejak 1986</div>
+        </div>
+    </section>
+    
+    <!-- Marquee Text -->
+    <div class="marquee-container">
+        <div class="marquee">
+            <i class="fas fa-star"></i> GURIH, RENYAH, LEGENDARIS - RASA YANG TAK TERGANTIKAN <i class="fas fa-star"></i>
+            TEMAN MINUM TEH & KOPI YANG SEMPURNA <i class="fas fa-star"></i>
+            CAMILAN KELUARGA SEJAK 1986 <i class="fas fa-star"></i>
+            SEKALI COBA, PASTI INGIN KEMBALI <i class="fas fa-star"></i>
+        </div>
+    </div>
+    
+    <!-- Products Section -->
+    <section class="products" id="menu">
+        <div class="section-title">
+            <h2>Menu Andalan Kami</h2>
+            <p>Setiap gorengan dibuat dengan resep turun-temurun dan bahan pilihan terbaik</p>
+        </div>
+        
+        <div class="products-grid">
+            <!-- Tempe Mendoan -->
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://i.ibb.co.com/mFzG9bQk/tempe.jpg" alt="Tempe Mendoan">
+                </div>
+                <div class="product-content">
+                    <h3><i class="fas fa-leaf"></i> Tempe Mendoan</h3>
+                    <p>Tempe pilihan, adonan khas turun-temurun, digoreng setengah matang agar tetap lembut dan gurih. Paling nikmat disantap hangat.</p>
+                    <button class="order-btn" onclick="orderProduct('Tempe Mendoan')">
+                        <i class="fab fa-whatsapp"></i> Pesan via WhatsApp
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Pisang Goreng -->
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://i.ibb.co.com/FqNybj6c/pisang.jpg" alt="Pisang Goreng">
+                </div>
+                <div class="product-content">
+                    <h3><i class="fas fa-banana"></i> Pisang Goreng</h3>
+                    <p>Pisang manis alami dibalut tepung spesial, renyah di luar dan lembut di dalam. Cocok untuk segala suasana.</p>
+                    <button class="order-btn" onclick="orderProduct('Pisang Goreng')">
+                        <i class="fab fa-whatsapp"></i> Pesan via WhatsApp
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Dages Goreng -->
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://i.ibb.co.com/yFKw4JYq/dages.jpg" alt="Dages Goreng">
+                </div>
+                <div class="product-content">
+                    <h3><i class="fas fa-seedling"></i> Dages Goreng</h3>
+                    <p>Dages segar dengan cita rasa khas tradisional, gurih dan unik—favorit pelanggan setia sejak dulu.</p>
+                    <button class="order-btn" onclick="orderProduct('Dages Goreng')">
+                        <i class="fab fa-whatsapp"></i> Pesan via WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="features" id="keunggulan">
+        <div class="section-title">
+            <h2>Kenapa Pilih Gorengan Mak Marni?</h2>
+            <p>Kualitas dan cita rasa yang tidak pernah berubah sejak 1986</p>
+        </div>
+        
+        <div class="features-container">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+                <h3>Resep Turun-Temurun</h3>
+                <p>Resep asli dari Mak Marni sejak 1986, diwariskan ke generasi berikutnya</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3>Bahan Segar & Berkualitas</h3>
+                <p>Hanya menggunakan bahan pilihan terbaik tanpa pengawet</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Rasa Konsisten</h3>
+                <p>Rasa yang sama sejak dulu sampai sekarang, tidak pernah berubah</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3>Dibuat dengan Cinta</h3>
+                <p>Setiap gorengan dibuat dengan penuh perhatian dan cinta seperti untuk keluarga sendiri</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section class="contact" id="kontak">
+        <div class="section-title">
+            <h2>Hubungi Kami</h2>
+            <p>Pesan sekarang juga dan nikmati gorengan legendaris Mak Marni</p>
+        </div>
+        
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Warung Gorengan Mak Marni</h3>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div>
+                        <h4>Nama</h4>
+                        <p>Mak Marni</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <h4>Alamat</h4>
+                        <p>Jl. Malabar</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div>
+                        <h4>WhatsApp</h4>
+                        <p>0815-4286-1182</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <h4>Waktu Buka</h4>
+                        <p>Setiap Hari: 07.00 - 20.00 WIB</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-info">
+                <h3>Cocok Untuk</h3>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-coffee"></i>
+                    </div>
+                    <div>
+                        <h4>Teman Minum Teh & Kopi</h4>
+                        <p>Pasangan sempurna untuk minuman hangat</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div>
+                        <h4>Camilan Keluarga</h4>
+                        <p>Momen kebersamaan yang lebih spesial</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-motorcycle"></i>
+                    </div>
+                    <div>
+                        <h4>Bekal Perjalanan</h4>
+                        <p>Teman setia dalam perjalanan jauh</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div>
+                        <h4>Acara Kecil & Harian</h4>
+                        <p>Pesanan untuk acara maupun konsumsi harian</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo">
+                <i class="fas fa-utensils" style="color: white; font-size: 1.8rem;"></i>
+                <h1 style="color: white;">Warung Gorengan <span style="color: var(--light);">Mak Marni</span></h1>
+            </div>
+            <p style="margin-top: 1rem; max-width: 600px; margin-left: auto; margin-right: auto; font-size: 1rem;">Gorengan Legendaris Sejak 1986 - Gurihnya Tradisi, Renyahnya Kenangan</p>
+            
+            <div class="social-icons">
+                <a href="https://wa.me/6281542861182" class="social-icon" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="#" class="social-icon">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="social-icon">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="social-icon">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Warung Gorengan Mak Marni. Hak Cipta Dilindungi.</p>
+                <p>Jl. Malabar | WhatsApp: 0815-4286-1182 | Buka: 07.00 - 20.00 WIB</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (!mobileMenu) {
+                // Create mobile menu if it doesn't exist
+                const menu = document.createElement('div');
+                menu.id = 'mobileMenu';
+                menu.className = 'mobile-menu';
+                menu.innerHTML = `
+                    <a href="#beranda">Beranda</a>
+                    <a href="#menu">Menu</a>
+                    <a href="#keunggulan">Keunggulan</a>
+                    <a href="#kontak">Kontak</a>
+                `;
+                document.body.appendChild(menu);
+                
+                // Add event listeners to close menu when clicking links
+                menu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', function() {
+                        menu.classList.remove('active');
+                    });
+                });
+            }
+            
+            document.getElementById('mobileMenu').classList.toggle('active');
+        });
+        
+        // Function to order via WhatsApp
+        function orderProduct(productName) {
+            const phoneNumber = "6281542861182";
+            const message = `Halo Mak Marni, saya ingin memesan ${productName}. Bisa info harga dan cara pemesanannya?`;
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            
+            window.open(whatsappURL, '_blank');
+        }
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements to animate on scroll
+        document.querySelectorAll('.product-card, .feature-card, .contact-info').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Fix untuk tampilan di mobile - pastikan konten terlihat penuh
+        window.addEventListener('load', function() {
+            // Atur tinggi hero section agar pas dengan viewport
+            const hero = document.querySelector('.hero');
+            const header = document.querySelector('header');
+            const viewportHeight = window.innerHeight;
+            const headerHeight = header.offsetHeight;
+            
+            hero.style.minHeight = (viewportHeight - headerHeight) + 'px';
+            
+            // Scroll ke atas untuk memastikan header terlihat
+            window.scrollTo(0, 0);
+        });
+        
+        // Adjust hero height on resize
+        window.addEventListener('resize', function() {
+            const hero = document.querySelector('.hero');
+            const header = document.querySelector('header');
+            const viewportHeight = window.innerHeight;
+            const headerHeight = header.offsetHeight;
+            
+            hero.style.minHeight = (viewportHeight - headerHeight) + 'px';
+        });
+    </script>
+</body>
+</html>
